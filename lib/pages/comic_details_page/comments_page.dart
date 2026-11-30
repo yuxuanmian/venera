@@ -99,13 +99,14 @@ class _CommentsPageState extends State<CommentsPage> {
   Widget buildBody(BuildContext context) {
     if (_loading) {
       firstLoad();
-      return const Center(child: CircularProgressIndicator());
+      return const CommentListSkeleton();
     } else if (_error != null) {
       return NetworkError(
         message: _error!,
         retry: () {
           setState(() {
             _loading = true;
+            _error = null;
           });
         },
         withAppbar: false,

@@ -66,6 +66,67 @@ class SkeletonSweep extends StatelessWidget {
   }
 }
 
+class CommentListSkeleton extends StatelessWidget {
+  const CommentListSkeleton({super.key, this.columns = 1});
+
+  final int columns;
+
+  @override
+  Widget build(BuildContext context) {
+    const rowHeight = 88.0;
+    return ExcludeSemantics(
+      child: LayoutBuilder(
+        builder: (context, constraints) => GridView.builder(
+          primary: false,
+          padding: EdgeInsets.zero,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            mainAxisExtent: rowHeight,
+          ),
+          itemCount: (constraints.maxHeight / rowHeight).ceil() * columns,
+          itemBuilder: (context, index) => SkeletonSweep(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SkeletonBlock(width: 36, height: 36, radius: 18),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SkeletonBlock(
+                          width: 100,
+                          height: 13,
+                          emphasized: true,
+                        ),
+                        const SizedBox(height: 5),
+                        const SkeletonBlock(width: 62, height: 9),
+                        const SizedBox(height: 8),
+                        const FractionallySizedBox(
+                          widthFactor: .9,
+                          child: SkeletonBlock(height: 11),
+                        ),
+                        const SizedBox(height: 6),
+                        FractionallySizedBox(
+                          widthFactor: index.isEven ? .56 : .72,
+                          child: const SkeletonBlock(height: 11),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class NetworkError extends StatelessWidget {
   const NetworkError({
     super.key,
