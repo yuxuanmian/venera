@@ -113,13 +113,14 @@ class _ChapterCommentsPageState extends State<ChapterCommentsPage> {
   Widget buildBody(BuildContext context) {
     if (_loading) {
       firstLoad();
-      return const Center(child: CircularProgressIndicator());
+      return const CommentListSkeleton();
     } else if (_error != null) {
       return NetworkError(
         message: _error!,
         retry: () {
           setState(() {
             _loading = true;
+            _error = null;
           });
         },
         withAppbar: false,
@@ -751,7 +752,10 @@ class _EmbeddedChapterCommentsPageState
   Widget _buildBody() {
     if (_loading) {
       firstLoad();
-      return const Center(child: CircularProgressIndicator());
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        child: CommentListSkeleton(columns: _commentColumns),
+      );
     } else if (_error != null) {
       return NetworkError(
         message: _error!,
@@ -771,10 +775,10 @@ class _EmbeddedChapterCommentsPageState
     }
   }
 
+  int get _commentColumns =>
+      MediaQuery.orientationOf(context) == Orientation.landscape ? 2 : 1;
+
   Widget _buildCommentsList(bool showAvatar) {
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
-    final crossAxisCount = isLandscape ? 2 : 1;
     final scrollController = ScrollController();
 
     return Scrollbar(
@@ -783,7 +787,7 @@ class _EmbeddedChapterCommentsPageState
       thickness: 8,
       child: MasonryGridView.count(
         controller: scrollController,
-        crossAxisCount: crossAxisCount,
+        crossAxisCount: _commentColumns,
         mainAxisSpacing: 0,
         crossAxisSpacing: 0,
         padding: const EdgeInsets.symmetric(horizontal: 8),
